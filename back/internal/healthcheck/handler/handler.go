@@ -1,8 +1,9 @@
 package handler
 
 import (
-	"encoding/json"
 	"net/http"
+
+	"github.com/rafaeldepontes/back/internal/application"
 )
 
 type response struct {
@@ -10,11 +11,11 @@ type response struct {
 	Status  string `json:"status"`
 }
 
-func Handle(w http.ResponseWriter, _ *http.Request) {
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(http.StatusOK)
-	_ = json.NewEncoder(w).Encode(response{
-		Message: "back is healthy",
-		Status:  "ok",
-	})
+func Handle(app *application.Application) http.HandlerFunc {
+	return func(w http.ResponseWriter, _ *http.Request) {
+		app.WriteJSON(w, http.StatusOK, response{
+			Message: "back is healthy",
+			Status:  "ok",
+		})
+	}
 }
