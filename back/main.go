@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/rafaeldepontes/back/internal/application"
+	"github.com/rafaeldepontes/back/internal/persistence/postgres"
 	"github.com/rafaeldepontes/back/internal/routes"
 	"github.com/rafaeldepontes/back/internal/utils"
 )
@@ -27,6 +28,25 @@ func main() {
 	port := utils.EnvOrDefault(utils.PortEnvironmentKey, utils.DefaultPort)
 	app := application.New(logger)
 
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+
+	databaseURL := utils.EnvOrDefault(utils.DatabaseURLEnvironmentKey, "")
+	if databaseURL != "" {
+		pool, err := postgres.NewPool(ctx, databaseURL)
+		if err != nil {
+			logger.Error(utils.MessageDatabaseConnectionFailed, "error", err)
+			os.Exit(1)
+		}
+		defer pool.Close()
+
+		if err := postgres.RunMigrations(ctx, pool); err != nil {
+			logger.Error(utils.MessageMigrationsFailed, "error", err)
+			os.Exit(1)
+		}
+		app.TransferService = postgres.NewTransferRepository(pool)
+	}
+
 	mux := http.NewServeMux()
 	routes.Register(mux, app)
 
@@ -39,9 +59,6 @@ func main() {
 		IdleTimeout:       idleTimeout,
 	}
 
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
-	defer stop()
-
 	serverErrors := make(chan error, 1)
 	go func() {
 		logger.Info("server started", "port", port)
@@ -51,14 +68,14 @@ func main() {
 	select {
 	case err := <-serverErrors:
 		if !errors.Is(err, http.ErrServerClosed) {
-			logger.Error("server failed", "error", err)
+			logger.Error(utils.MessageServerFailed, "error", err)
 			os.Exit(1)
 		}
 	case <-ctx.Done():
 		shutdownCtx, cancel := context.WithTimeout(context.Background(), shutdownTimeout)
 		defer cancel()
 		if err := server.Shutdown(shutdownCtx); err != nil {
-			logger.Error("server shutdown failed", "error", err)
+			logger.Error(utils.MessageServerShutdownFailed, "error", err)
 			os.Exit(1)
 		}
 		logger.Info("server stopped")
