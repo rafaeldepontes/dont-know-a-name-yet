@@ -9,10 +9,11 @@ import (
 )
 
 const (
-	PortEnvironmentKey = "PORT"
-	DefaultPort        = "8080"
-	minPortNumber      = 1
-	maxPortNumber      = 65535
+	PortEnvironmentKey        = "PORT"
+	DatabaseURLEnvironmentKey = "DATABASE_URL"
+	DefaultPort               = "8080"
+	minPortNumber             = 1
+	maxPortNumber             = 65535
 )
 
 func NewLogger() *slog.Logger {

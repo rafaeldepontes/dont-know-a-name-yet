@@ -2,7 +2,23 @@ package utils
 
 import "errors"
 
-const MessageJSONEncodeFailed = "failed to encode JSON response"
+const (
+	MessageJSONEncodeFailed         = "failed to encode JSON response"
+	MessageDatabaseConnectionFailed = "failed to connect to PostgreSQL"
+	MessageMigrationsFailed         = "failed to run migrations"
+	MessageServerFailed             = "server failed"
+	MessageServerShutdownFailed     = "server shutdown failed"
+	MessageCreateMigrationsTable    = "create %s: %w"
+	MessageReadEmbeddedMigrations   = "read embedded migrations: %w"
+	MessageReadAppliedMigrations    = "read applied migrations: %w"
+	MessageScanAppliedMigration     = "scan applied migration: %w"
+	MessageIterateAppliedMigrations = "iterate applied migrations: %w"
+	MessageReadMigration            = "read migration %s: %w"
+	MessageBeginMigration           = "begin migration %s: %w"
+	MessageApplyMigration           = "apply migration %s: %w"
+	MessageRecordMigration          = "record migration %s: %w"
+	MessageCommitMigration          = "commit migration %s: %w"
+)
 
 var (
 	ErrInvalidPortValue                = errors.New("invalid port value")
@@ -18,6 +34,10 @@ var (
 	ErrTransferAmountMustBePositive    = errors.New("transfer amount must be positive")
 	ErrTransferCurrencyRequired        = errors.New("transfer currency is required")
 	ErrTransferIdempotencyKeyRequired  = errors.New("idempotency key is required")
+	ErrTransferIdempotencyConflict     = errors.New("transfer idempotency key already exists")
+	ErrTransferRepositoryUnavailable   = errors.New("transfer repository is unavailable")
+	ErrTransferPersistence             = errors.New("failed to persist transfer")
+	ErrInvalidRequestPayload           = errors.New("invalid request payload")
 	ErrInvalidTransferStatusTransition = errors.New("invalid transfer status transition")
 	ErrLedgerTransactionIDRequired     = errors.New("ledger transaction id is required")
 	ErrLedgerTransferIDRequired        = errors.New("ledger transfer id is required")

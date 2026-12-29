@@ -5,11 +5,13 @@ import (
 	"log/slog"
 	"net/http"
 
+	"github.com/rafaeldepontes/back/internal/service"
 	"github.com/rafaeldepontes/back/internal/utils"
 )
 
 type Application struct {
-	Logger *slog.Logger
+	Logger          *slog.Logger
+	TransferService service.TransferService
 }
 
 func New(logger *slog.Logger) *Application {
