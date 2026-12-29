@@ -6,12 +6,6 @@ type Status string
 
 const StatusActive Status = "active"
 
-type Account struct {
-	ID      string
-	OwnerID string
-	Status  Status
-}
-
 func New(id, ownerID string) (Account, error) {
 	account := Account{ID: id, OwnerID: ownerID, Status: StatusActive}
 	if err := account.validate(); err != nil {

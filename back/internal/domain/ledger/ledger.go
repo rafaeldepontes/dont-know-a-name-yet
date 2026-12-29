@@ -7,17 +7,6 @@ import (
 
 const minimumPostings = 2
 
-type Posting struct {
-	WalletID string
-	Amount   money.Amount
-}
-
-type Transaction struct {
-	ID         string
-	TransferID string
-	Postings   []Posting
-}
-
 func NewTransaction(id, transferID string, postings []Posting) (Transaction, error) {
 	transaction := Transaction{ID: id, TransferID: transferID, Postings: postings}
 	if err := transaction.validate(); err != nil {

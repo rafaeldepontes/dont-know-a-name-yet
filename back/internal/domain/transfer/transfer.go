@@ -19,17 +19,6 @@ const (
 	StatusReconciled  Status = "reconciled"
 )
 
-type Transfer struct {
-	ID             string
-	SourceWalletID string
-	TargetWalletID string
-	Amount         money.Amount
-	Currency       money.Currency
-	IdempotencyKey string
-	Status         Status
-	RequestedAt    time.Time
-}
-
 func New(id, sourceWalletID, targetWalletID string, amount money.Amount, currency money.Currency, idempotencyKey string, requestedAt time.Time) (Transfer, error) {
 	transfer := Transfer{
 		ID:             id,

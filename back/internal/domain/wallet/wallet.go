@@ -9,13 +9,6 @@ type Status string
 
 const StatusActive Status = "active"
 
-type Wallet struct {
-	ID        string
-	AccountID string
-	Currency  money.Currency
-	Status    Status
-}
-
 func New(id, accountID string, currency money.Currency) (Wallet, error) {
 	wallet := Wallet{ID: id, AccountID: accountID, Currency: currency, Status: StatusActive}
 	if err := wallet.validate(); err != nil {
