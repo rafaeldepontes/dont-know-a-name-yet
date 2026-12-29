@@ -32,10 +32,19 @@ func EnvOrDefault(key, fallback string) string {
 	if value == "" {
 		return fallback
 	}
-	if key == PortEnvironmentKey {
-		if port, err := strconv.Atoi(value); err != nil || port < minPortNumber || port > maxPortNumber {
-			return fallback
-		}
+	if err := validate(key, value); err != nil {
+		return fallback
 	}
 	return value
+}
+
+func validate(key, value string) error {
+	if key != PortEnvironmentKey {
+		return nil
+	}
+	port, err := strconv.Atoi(value)
+	if err != nil || port < minPortNumber || port > maxPortNumber {
+		return ErrInvalidPortValue
+	}
+	return nil
 }

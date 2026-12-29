@@ -9,6 +9,7 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/rafaeldepontes/back/internal/application"
 	"github.com/rafaeldepontes/back/internal/routes"
 	"github.com/rafaeldepontes/back/internal/utils"
 )
@@ -24,9 +25,10 @@ const (
 func main() {
 	logger := utils.NewLogger()
 	port := utils.EnvOrDefault(utils.PortEnvironmentKey, utils.DefaultPort)
+	app := application.New(logger)
 
 	mux := http.NewServeMux()
-	routes.Register(mux)
+	routes.Register(mux, app)
 
 	server := &http.Server{
 		Addr:              ":" + port,
