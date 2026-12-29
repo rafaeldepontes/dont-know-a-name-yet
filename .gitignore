@@ -1,0 +1,48 @@
+# Go
+/back/*.exe
+/back/*.exe~
+/back/*.dll
+/back/*.so
+/back/*.dylib
+/back/*.test
+/back/*.out
+/back/coverage.*
+/back/*.coverprofile
+/back/profile.cov
+/back/go.work
+/back/go.work.sum
+
+# Local configuration and IDE files
+/back/.env
+/back/.idea/
+/back/.vscode/
+
+# Frontend dependencies and build output
+/front/node_modules/
+/front/.next/
+/front/out/
+/front/build/
+/front/coverage/
+/front/.vercel/
+
+# Frontend environment files and local certificates
+/front/.env*
+!/front/.env.example
+/front/*.pem
+
+# Package manager and debug files
+/front/.pnp
+/front/.pnp.*
+/front/.yarn/*
+!/front/.yarn/patches/
+!/front/.yarn/plugins/
+!/front/.yarn/releases/
+!/front/.yarn/versions/
+/front/npm-debug.log*
+/front/yarn-debug.log*
+/front/yarn-error.log*
+/front/.pnpm-debug.log*
+
+# TypeScript and OS files
+/front/*.tsbuildinfo
+.DS_Store
